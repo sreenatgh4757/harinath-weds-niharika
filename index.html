@@ -173,7 +173,7 @@ function playMusic(){try{au.currentTime=0;au.volume=0;const p=au.play();if(p)p.c
 snd.addEventListener('click',()=>{muted=!muted;au.muted=muted;snd.classList.toggle('muted',muted);snd.setAttribute('aria-label',muted?'Play music':'Mute music');if(!muted&&au.paused){const p=au.play();if(p)p.catch(()=>{})}});
 async function open(){
  if(busy||B.classList.contains('o1'))return;busy=true;
- B.classList.add('o1');playMusic();burst();
+ wasPlaying=false;B.classList.add('o1');playMusic();burst();
  await wait(1500);
  B.classList.add('o2');window.scrollTo(0,0);
  await wait(1100);
@@ -182,16 +182,20 @@ async function open(){
  sheet.style.maxHeight='none';B.classList.add('o4');B.classList.remove('locked');busy=false;
 }
 function reset(){
- B.className='locked';try{au.pause()}catch(e){}sheet.style.maxHeight='';window.scrollTo(0,0);
+ B.className='locked';wasPlaying=false;try{au.pause()}catch(e){}sheet.style.maxHeight='';window.scrollTo(0,0);
 }
-// stop the sound whenever the page is not on screen (other tab, other app, locked phone, closing)
-let wasPlaying=false;
-function hush(){wasPlaying=!au.paused;try{au.pause()}catch(e){}clearInterval(fadeT)}
-function back(){if(wasPlaying&&!muted&&B.classList.contains('o1')){wasPlaying=false;const p=au.play();if(p)p.catch(()=>{});au.volume=.85}}
+// stop the sound whenever the guest leaves the page (other tab, other app, locked phone, closing)
+let wasPlaying=false,away=0;
+function hush(){if(!au.paused)wasPlaying=true;try{au.pause()}catch(e){}clearInterval(fadeT)}
+function back(){if(wasPlaying&&!muted&&B.classList.contains('o1')&&!document.hidden){wasPlaying=false;const p=au.play();if(p)p.catch(()=>{});try{au.volume=.85}catch(e){}}}
 document.addEventListener('visibilitychange',()=>{document.hidden?hush():back()});
-addEventListener('pagehide',hush);
-addEventListener('pageshow',e=>{if(!document.hidden)back()});
-addEventListener('blur',()=>{if(document.hidden)hush()});
+for(const ev of['pagehide','freeze','blur'])addEventListener(ev,()=>{if(ev!=='blur'||document.hidden||!document.hasFocus())hush()});
+addEventListener('pageshow',()=>back());
+addEventListener('focus',()=>back());
+// safety net: some phones and in-app browsers miss the events above
+setInterval(()=>{if(!B.classList.contains('o1'))return;
+ if(document.hidden||document.visibilityState==='hidden'){away=9;hush();return}
+ if(!document.hasFocus()){if(++away>=2)hush()}else{away=0;back()}},400);
 document.getElementById('lid').addEventListener('click',open);
 document.getElementById('tap').addEventListener('click',open);
 document.getElementById('again').addEventListener('click',()=>{reset();setTimeout(open,700)});
