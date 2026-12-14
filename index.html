@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Harinath weds Niharika</title>
+<meta name="claude:search" content="A wedding invitation page in maroon and gold. The visitor taps a gold invitation box, its lid lifts away and a velvet scroll unrolls to show the full invitation with Lord Vinayaka and Lord Venkateswara, the muhurtham, venue and reception details, with map links, while soft temple bells and an Om chant play, with a mute button. Also known as an e-invite or digital wedding card.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1d0408;--deep:#120205;--vel:#6d0c1c;--vel2:#560716;--gold:#e2b75e;--gold2:#f7e2a2;--goldD:#a97a2b;--ink:#f3e2b8}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+html{background:var(--deep)}
+body{background:radial-gradient(ellipse at 50% 35%,#3c0711 0%,var(--bg) 55%,var(--deep) 100%) var(--deep);min-height:100%;color:var(--ink);font:17px/1.55 Lora,Georgia,serif;overflow-x:clip}
+body.locked{overflow:hidden}
+#dust{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+main{position:relative;z-index:1;min-height:100%;display:flex;flex-direction:column;align-items:center;padding:max(24px,env(safe-area-inset-top)) 16px max(32px,env(safe-area-inset-bottom))}
+.gold{background:linear-gradient(180deg,var(--gold2) 0%,#efcd78 35%,#c9973a 60%,#f2d98e 80%,var(--goldD) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.blessing{font-family:Cinzel,serif;font-weight:500;font-size:clamp(13px,3.4vw,16px);letter-spacing:.06em;color:var(--gold);text-align:center;margin:6px 0 0;opacity:.9}
+
+/* ---------- intro / box ---------- */
+#intro{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;width:100%;transition:opacity .8s ease}
+#intro h1{margin:0;font:700 clamp(32px,9vw,48px)/1.1 "Playfair Display",Georgia,serif;text-align:center}
+#intro .sub{margin:-18px 0 0;font-family:Cinzel,serif;font-size:clamp(13px,3.4vw,15px);color:var(--gold);letter-spacing:.08em;text-align:center}
+.boxwrap{position:relative;width:min(92vw,480px);aspect-ratio:3.2/1;perspective:1200px}
+.base{position:absolute;inset:0;border-radius:6px;background:linear-gradient(180deg,#8a6420,#c9a04a 45%,#7a561a);box-shadow:0 30px 50px rgba(0,0,0,.55)}
+.base::after{content:"";position:absolute;inset:6%;border-radius:4px;background:radial-gradient(ellipse,#5a0d18,#25030a);box-shadow:inset 0 8px 22px rgba(0,0,0,.8)}
+.glow{position:absolute;left:50%;top:50%;width:160%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,rgba(255,244,205,.9),rgba(255,205,110,.35) 30%,transparent 65%);opacity:0;transition:opacity 1s ease;pointer-events:none}
+.lid{position:absolute;inset:-2%;border:0;padding:0;border-radius:8px;cursor:pointer;transform-origin:50% 0;
+ background:linear-gradient(115deg,#9c7224 0%,#e9c873 18%,#fff0b8 30%,#d9ad52 46%,#b88a34 62%,#f3d88c 80%,#9a6e22 100%);
+ box-shadow:inset 0 0 0 2px rgba(255,240,190,.55),inset 0 0 0 6px rgba(140,95,25,.45),0 18px 30px rgba(0,0,0,.45);
+ transition:transform 1.4s cubic-bezier(.6,0,.3,1),opacity 1.1s ease .3s;overflow:hidden;color:#8a1222;font-family:Lora,Georgia,serif;text-align:left;display:grid;grid-template-columns:1fr auto;align-items:center;gap:2%;padding:4% 5%}
+.lid:focus-visible{outline:3px solid var(--gold2);outline-offset:6px}
+.lid .t1{font:700 clamp(14px,4.2vw,22px)/1.15 "Playfair Display",Georgia,serif;text-shadow:0 1px 0 rgba(255,240,200,.6)}
+.lid .t2{font-weight:600;font-size:clamp(11px,2.9vw,15px);margin-top:4px;text-shadow:0 1px 0 rgba(255,240,200,.5)}
+.lid .date{font:700 clamp(22px,7vw,38px)/1 "Playfair Display",Georgia,serif;text-align:center;text-shadow:0 1px 0 rgba(255,240,200,.6)}
+.lid .date small{display:block;font-size:.38em;letter-spacing:.08em}
+.lid::after{content:"";position:absolute;top:-60%;left:-30%;width:22%;height:220%;background:linear-gradient(90deg,transparent,rgba(255,255,240,.75),transparent);rotate:18deg;animation:shine 4.5s ease-in-out 1s infinite}
+@keyframes shine{0%,55%{translate:0}100%{translate:700%}}
+.tap{border:1px solid rgba(226,183,94,.6);background:rgba(226,183,94,.08);color:var(--gold2);font:600 16px Lora,Georgia,serif;letter-spacing:.02em;min-height:48px;padding:10px 26px;border-radius:999px;cursor:pointer;animation:pulse 2.4s ease-in-out infinite}
+.tap:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
+@keyframes pulse{50%{box-shadow:0 0 0 10px rgba(226,183,94,0)}0%,100%{box-shadow:0 0 0 0 rgba(226,183,94,.35)}}
+body.o1 .lid{transform:translateY(-130%) rotateX(58deg);opacity:0;pointer-events:none}
+body.o1 .glow{opacity:1}
+body.o1 .tap{opacity:0;pointer-events:none;transition:opacity .4s}
+
+/* ---------- scroll ---------- */
+#scroll{display:none;width:min(82vw,520px);margin:8px auto 0;position:relative;transition:margin-top 2.8s cubic-bezier(.45,.05,.3,1)}
+body.o2:not(.o3) #scroll{margin-top:36vh}
+body.o2 #intro{display:none}
+body.o2 #scroll{display:block;animation:rise 1.2s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{transform:translateY(40vh) scale(.85);opacity:0}to{transform:none;opacity:1}}
+.rod{position:relative;z-index:2;height:22px;margin:0 -4%;border-radius:12px;background:linear-gradient(180deg,#3a0610,#8e1a2c 30%,#c0394c 42%,#7a1022 62%,#2c040b);box-shadow:0 8px 14px rgba(0,0,0,.5)}
+.rod::before,.rod::after{content:"";position:absolute;top:50%;width:34px;height:26px;margin-top:-13px;background:linear-gradient(180deg,#7a5418,#fff0b8 35%,#d4a448 60%,#6e4a12)}
+.rod::before{left:-26px;clip-path:polygon(0 50%,45% 0,100% 12%,100% 88%,45% 100%)}
+.rod::after{right:-26px;clip-path:polygon(100% 50%,55% 0,0 12%,0 88%,55% 100%)}
+.rod.b{transition:height 2.8s ease}
+body:not(.o3) .rod.b{height:44px;margin-top:-22px}
+.sheet{overflow:hidden;max-height:0;transition:max-height 2.8s cubic-bezier(.45,.05,.3,1)}
+.card{container-type:inline-size;position:relative;margin:0 0;padding:7cqw 5cqw 7cqw;
+ background:radial-gradient(ellipse at 50% 30%,rgba(255,120,140,.08),transparent 60%),linear-gradient(160deg,#7c1023,var(--vel) 50%,var(--vel2));text-align:center}
+.card::before{content:"";position:absolute;inset:2.2cqw;border:2px solid var(--gold);pointer-events:none}
+.card::after{content:"";position:absolute;inset:3.4cqw;border:1px solid rgba(226,183,94,.55);pointer-events:none}
+.card>*{position:relative}
+.card .p,.card .sm,.card .md,.card .pre,.card .top{background:none;color:#f0d48c}
+.top{display:flex;justify-content:space-between;gap:8px;font-weight:600;font-family:Lora,Georgia,serif;font-size:max(13px,3.4cqw);padding:0 2cqw}
+.gods{display:flex;justify-content:center;gap:8cqw;margin:4cqw 0 1cqw}
+.gods figure{margin:0}
+.gods img{display:block;width:max(84px,22cqw);aspect-ratio:1;border-radius:50%;object-fit:cover;padding:3px;background:linear-gradient(135deg,#fff0b8,#b9892f,#ffe7a0,#8f651d);box-shadow:0 0 24px rgba(255,200,90,.3)}
+.gods figcaption{font-size:max(13px,3cqw);font-weight:600;margin-top:4px;color:var(--gold)}
+.om{font-weight:700;font-size:max(14px,4cqw);margin-top:2cqw}
+.title{font:700 max(28px,8cqw)/1.15 "Playfair Display",Georgia,serif;margin:1cqw 0 2cqw}
+.p{font-weight:500;font-size:max(15px,3.8cqw);line-height:1.5;margin:0 2cqw}
+.name{font:700 max(24px,7cqw)/1.25 "Playfair Display",Georgia,serif}
+.pre{font-weight:500;font-size:max(15px,4cqw)}
+.lab{font:700 max(15px,4.2cqw)/1.2 Cinzel,Georgia,serif;letter-spacing:.06em;margin-top:4cqw;margin-bottom:1cqw}
+.md{font-weight:600;font-size:max(15px,4.1cqw);line-height:1.4}
+.cz{font:700 max(14px,4.2cqw)/1.3 Cinzel,serif}
+.sm{font-weight:500;font-size:max(14px,3.6cqw);line-height:1.45}
+.div{display:block;width:60%;height:auto;margin:4cqw auto 1cqw}
+.map{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;padding:6px 18px;border:1px solid rgba(226,183,94,.55);border-radius:999px;color:var(--gold2);text-decoration:none;font-weight:600;font-family:Lora,Georgia,serif;font-size:max(14px,3.4cqw)}
+.map:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+.fade{opacity:0;transform:translateY(10px);transition:opacity .9s ease,transform .9s ease}
+body.o4 .fade{opacity:1;transform:none}
+.after{text-align:center;margin:28px 0 8px;display:none}
+body.o4 .after{display:block}
+.after p{margin:0 0 14px;font:700 clamp(22px,6vw,30px)/1.2 "Playfair Display",Georgia,serif}
+#snd{position:fixed;z-index:5;right:max(14px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));width:46px;height:46px;border-radius:50%;border:1px solid rgba(226,183,94,.6);background:rgba(29,4,8,.75);color:var(--gold2);display:none;place-items:center;cursor:pointer;padding:0}
+#snd:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+body.o1 #snd{display:grid}
+#snd svg{width:22px;height:22px}
+#snd .off{display:none}#snd.muted .on{display:none}#snd.muted .off{display:block}
+.credit{font-size:13px;opacity:.7;margin-top:18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01s!important;animation:none!important}}
+</style>
+</head>
+<body class="locked">
+<canvas id="dust"></canvas>
+<audio id="music" src="music.mp3" preload="auto" loop></audio>
+<button id="snd" aria-label="Mute music"><svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 9l6 6M22 9l-6 6"/></svg></button>
+<main>
+ <section id="intro">
+  <p class="blessing">Srirasthu · Shubhamasthu · Avignamasthu</p>
+  <h1 class="gold">Harinath &amp; Niharika</h1>
+  <p class="sub">Wedding invitation</p>
+  <div class="boxwrap">
+   <div class="base"></div>
+   <div class="glow"></div>
+   <button class="lid" id="lid" aria-label="Open the invitation box">
+    <span><span class="t1">Bokkalapally's Wedding Invitation</span><br><span class="t2">Harinath Reddy weds Niharika Reddy</span></span>
+    <span class="date">20<small>DEC 2026</small></span>
+   </button>
+  </div>
+  <button class="tap" id="tap">Tap to open</button>
+ </section>
+
+ <section id="scroll" aria-label="Wedding invitation">
+  <div class="rod"></div>
+  <div class="sheet" id="sheet">
+   <article class="card">
+    <div class="top gold"><span>Srirasthu</span><span>Shubhamasthu</span><span>Avignamasthu</span></div>
+    <div class="gods fade">
+     <figure><img src="vinayaka.jpg" alt="Lord Vinayaka"><figcaption>Sri Vinayaka</figcaption></figure>
+     <figure><img src="venkatesa.jpg" alt="Lord Venkateswara"><figcaption>Sri Venkateswara</figcaption></figure>
+    </div>
+    <div class="om gold">॥ Om Namo Venkateshaya Namaha ॥</div>
+    <div class="title gold">Wedding Invitation</div>
+    <p class="p gold">We solicit your gracious presence and blessings with family &amp; friends on this auspicious occasion of the marriage of our second son</p>
+    <div style="margin-top:3cqw"><span class="pre gold">Chi. </span><span class="name gold">Harinath Reddy</span></div>
+    <div class="pre gold">with</div>
+    <div><span class="pre gold">Chi. La. Sow. </span><span class="name gold">Niharika Reddy</span></div>
+    <div class="sm gold">(Only D/o. Smt. Muchinthala Sathya, Late Muchinthala Ramakrishna Reddy)</div>
+    <svg class="div" viewBox="0 0 420 28" aria-hidden="true"><g stroke="#e0b860" fill="#e0b860"><path d="M10 14H170M250 14H410" stroke-width="2"/><path d="M210 2l12 12-12 12-12-12z"/><circle cx="182" cy="14" r="4"/><circle cx="238" cy="14" r="4"/></g></svg>
+    <div class="lab gold">Muhurtham</div>
+    <div class="md gold">Sunday, 20th December 2026 <span style="white-space:nowrap">at 8:19 a.m.</span></div>
+    <div class="sm gold">(Dhanur Lagnam)</div>
+    <div class="lab gold">Venue</div>
+    <div class="cz gold">A.S.R. Convention Hall</div>
+    <div class="sm gold">Munuganoor, Hayath Nagar, Hyderabad</div>
+    <a class="map fade" href="https://www.google.com/maps/search/?api=1&query=A.S.R.%20Convention%20Hall%20Munuganoor%20Hayath%20Nagar%20Hyderabad">Open venue in Maps</a>
+    <svg class="div" viewBox="0 0 420 28" aria-hidden="true"><g stroke="#e0b860" fill="#e0b860"><path d="M10 14H170M250 14H410" stroke-width="2"/><path d="M210 2l12 12-12 12-12-12z"/><circle cx="182" cy="14" r="4"/><circle cx="238" cy="14" r="4"/></g></svg>
+    <div class="lab gold">Reception</div>
+    <div class="md gold">Tuesday, 22nd December 2026 <span style="white-space:nowrap">at 6:00 p.m.</span></div>
+    <div class="cz gold">A.T.R. Convention</div>
+    <div class="sm gold">Kurnool Road, Kothakota, Wanaparthy Dist.</div>
+    <a class="map fade" href="https://www.google.com/maps/search/?api=1&query=A.T.R.%20Convention%20Kurnool%20Road%20Kothakota%20Wanaparthy">Open reception in Maps</a>
+    <svg class="div" viewBox="0 0 420 28" aria-hidden="true"><g stroke="#e0b860" fill="#e0b860"><path d="M10 14H170M250 14H410" stroke-width="2"/><path d="M210 2l12 12-12 12-12-12z"/><circle cx="182" cy="14" r="4"/><circle cx="238" cy="14" r="4"/></g></svg>
+    <div class="lab gold">Invited by</div>
+    <div class="md gold">Smt. &amp; Sri Bokkalapally Laxmi Saritha – Thirupathi Reddy</div>
+    <div class="md gold" style="margin-top:6px">Smt. &amp; Sri Bokkalapally Meghana – Srinath Reddy</div>
+    <div class="pre gold" style="margin-top:4cqw">With best compliments from: Near &amp; Dear</div>
+   </article>
+  </div>
+  <div class="rod b"></div>
+  <div class="after">
+   <p class="gold">Your presence is our blessing</p>
+   <button class="tap" id="again" style="animation:none">Watch the opening again</button>
+  </div>
+ </section>
+</main>
+
+<script>
+{
+const B=document.body,sheet=document.getElementById('sheet');
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const wait=ms=>new Promise(r=>setTimeout(r,calm?0:ms));
+let busy=false;
+const au=document.getElementById('music'),snd=document.getElementById('snd');let muted=false,fadeT;
+function playMusic(){try{au.currentTime=0;au.volume=0;const p=au.play();if(p)p.catch(()=>{});}catch(e){}
+ clearInterval(fadeT);let v=0;fadeT=setInterval(()=>{v=Math.min(.85,v+.02);try{au.volume=v}catch(e){}if(v>=.85)clearInterval(fadeT)},120);}
+snd.addEventListener('click',()=>{muted=!muted;au.muted=muted;snd.classList.toggle('muted',muted);snd.setAttribute('aria-label',muted?'Play music':'Mute music');if(!muted&&au.paused){const p=au.play();if(p)p.catch(()=>{})}});
+async function open(){
+ if(busy||B.classList.contains('o1'))return;busy=true;
+ B.classList.add('o1');playMusic();burst();
+ await wait(1500);
+ B.classList.add('o2');window.scrollTo(0,0);
+ await wait(1100);
+ B.classList.add('o3');sheet.style.maxHeight=sheet.scrollHeight+'px';
+ await wait(2900);
+ sheet.style.maxHeight='none';B.classList.add('o4');B.classList.remove('locked');busy=false;
+}
+function reset(){
+ B.className='locked';try{au.pause()}catch(e){}sheet.style.maxHeight='';window.scrollTo(0,0);
+}
+document.getElementById('lid').addEventListener('click',open);
+document.getElementById('tap').addEventListener('click',open);
+document.getElementById('again').addEventListener('click',()=>{reset();setTimeout(open,700)});
+
+// gentle gold dust
+const cv=document.getElementById('dust'),g=cv.getContext('2d');
+let W=0,H=0,dpr=1;
+function size(){dpr=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;g.setTransform(dpr,0,0,dpr,0,0)}
+const ro=new ResizeObserver(size);ro.observe(document.documentElement);size();
+const motes=Array.from({length:36},()=>({x:Math.random(),y:Math.random(),v:.008+Math.random()*.02,r:.6+Math.random()*1.8,p:Math.random()*6.3}));
+let sparks=[];
+function burst(){if(calm)return;const lid=document.getElementById('lid').getBoundingClientRect();
+ for(let i=0;i<70;i++)sparks.push({x:lid.left+Math.random()*lid.width,y:lid.top+lid.height/2,vx:(Math.random()-.5)*1.6,vy:-1-Math.random()*2.6,r:.8+Math.random()*2,l:1})}
+function tick(t){
+ g.clearRect(0,0,W,H);
+ for(const m of motes){m.y-=m.v/60;if(m.y<-.02)m.y=1.02;const x=(m.x+Math.sin(t/3000+m.p)*.01)*W,y=m.y*H;
+  const a=.25+.35*Math.sin(t/900+m.p)**2;g.fillStyle=`rgba(255,215,130,${a})`;g.beginPath();g.arc(x,y,m.r,0,6.3);g.fill()}
+ sparks=sparks.filter(s=>(s.l-=.012)>0);
+ for(const s of sparks){s.x+=s.vx;s.y+=s.vy;s.vy+=.03;g.fillStyle=`rgba(255,230,160,${s.l})`;g.beginPath();g.arc(s.x,s.y,s.r,0,6.3);g.fill()}
+ if(!calm)requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>
