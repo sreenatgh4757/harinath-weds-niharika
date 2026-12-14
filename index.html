@@ -184,6 +184,14 @@ async function open(){
 function reset(){
  B.className='locked';try{au.pause()}catch(e){}sheet.style.maxHeight='';window.scrollTo(0,0);
 }
+// stop the sound whenever the page is not on screen (other tab, other app, locked phone, closing)
+let wasPlaying=false;
+function hush(){wasPlaying=!au.paused;try{au.pause()}catch(e){}clearInterval(fadeT)}
+function back(){if(wasPlaying&&!muted&&B.classList.contains('o1')){wasPlaying=false;const p=au.play();if(p)p.catch(()=>{});au.volume=.85}}
+document.addEventListener('visibilitychange',()=>{document.hidden?hush():back()});
+addEventListener('pagehide',hush);
+addEventListener('pageshow',e=>{if(!document.hidden)back()});
+addEventListener('blur',()=>{if(document.hidden)hush()});
 document.getElementById('lid').addEventListener('click',open);
 document.getElementById('tap').addEventListener('click',open);
 document.getElementById('again').addEventListener('click',()=>{reset();setTimeout(open,700)});
